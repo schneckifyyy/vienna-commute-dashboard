@@ -103,9 +103,15 @@ jobs:
                   DB_PATH: /app/data/commute.db
                 volumes:
                   - wien_commute_data:/app/data
+                networks:
+                  - proxy
 
             volumes:
               wien_commute_data:
+
+            networks:
+              proxy:
+                external: true
             EOF
 
             echo "${{ secrets.GHCR_READ_TOKEN || github.token }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin || true
