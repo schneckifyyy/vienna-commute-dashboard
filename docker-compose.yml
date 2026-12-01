@@ -1,0 +1,23 @@
+services:
+  wien-commute:
+    image: ${IMAGE_NAME:-ghcr.io/schneckifyyy/vienna-commute-dashboard:latest}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: wien-commute-dashboard
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DB_PATH: /app/data/commute.db
+      JWT_SECRET: ${JWT_SECRET}
+      ADMIN_USER: ${ADMIN_USER}
+      ADMIN_PASSWORD_HASH: ${ADMIN_PASSWORD_HASH}
+    volumes:
+      # DEP-2: SQLite-Datenbank außerhalb des Containers dauerhaft persistieren
+      - wien_commute_data:/app/data
+
+volumes:
+  wien_commute_data:
