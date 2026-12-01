@@ -63,9 +63,6 @@ export const Header: React.FC<HeaderProps> = ({
               <h1 className="text-base sm:text-lg font-bold tracking-tight text-zinc-50">
                 Wien Commute
               </h1>
-              <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-zinc-900 text-zinc-400 border border-zinc-800">
-                OGD Live
-              </span>
             </div>
             <p className="text-xs text-zinc-400 hidden xs:block">
               Echtzeit-ÖPNV Wiener Linien &amp; Morning Dashboard

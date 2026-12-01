@@ -61,14 +61,8 @@ export const WeatherTile: React.FC<WeatherTileProps> = ({ weather, loading, erro
       <div>
         <div className="flex items-center justify-between gap-2 mb-4">
           <div>
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-sky-400">
-              Wetter · Wien Innere Stadt
-            </span>
-            <h2 className="text-base font-bold text-zinc-100">Aktuelle Wetterlage</h2>
+            <h2 className="text-base font-bold text-zinc-100">Aktuelle Wetterlage - Wien Innere Stadt</h2>
           </div>
-          <span className="text-[11px] px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-300 border border-sky-500/20">
-            Open-Meteo
-          </span>
         </div>
 
         {loading && !weather ? (

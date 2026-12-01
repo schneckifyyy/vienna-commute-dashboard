@@ -82,7 +82,7 @@ export const NotesTile: React.FC = () => {
         <div className="flex items-center justify-between gap-2 mb-3.5">
           <div>
             <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-400">
-              Lokal im Browser · Privat
+              Lokal im Browser
             </span>
             <h2 className="text-base font-bold text-zinc-100">Morning Notizen &amp; To-Dos</h2>
           </div>
