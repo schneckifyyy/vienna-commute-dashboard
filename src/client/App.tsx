@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Compass } from 'lucide-react';
-import { api } from './api';
+import { api } from './lib/apiClient';
 import {
   DisruptionAlert,
   RouteDeparturesPayload,

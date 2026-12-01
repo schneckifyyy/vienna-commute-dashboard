@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpDown, MapPin, Plus, Sparkles } from 'lucide-react';
-import { api } from '../api';
+import { api } from '../lib/apiClient';
 import { StopSuggestion } from '../types';
 
 interface AddRouteTileProps {

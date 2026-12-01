@@ -5,7 +5,7 @@ import {
   SavedRoute,
   StopSuggestion,
   ViennaWeatherData,
-} from './types';
+} from '../types';
 
 async function requestJson<T>(url: string, options?: RequestInit): Promise<T> {
   const res = await fetch(url, {
