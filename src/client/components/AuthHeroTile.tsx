@@ -56,10 +56,6 @@ export const AuthHeroTile: React.FC<AuthHeroTileProps> = ({
       className="rounded-2xl bg-gradient-to-br from-zinc-900 via-zinc-900/95 to-red-950/25 border border-zinc-800 p-6 sm:p-7 shadow-xl shadow-black/30 flex flex-col justify-between"
     >
       <div>
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/25 text-xs font-medium text-red-200 mb-4">
-          <Sparkles className="w-3.5 h-3.5 text-red-400" aria-hidden="true" />
-          <span>Live-Portfolio Demo &amp; Tägliches Wiener ÖPNV-Dashboard</span>
-        </div>
 
         <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-50 leading-tight">
           Deine Wiener Linien Verbindungen &amp; Wetter auf einen Blick.
@@ -69,41 +65,8 @@ export const AuthHeroTile: React.FC<AuthHeroTileProps> = ({
           Speichere deine persönlichen <strong>„Von → Nach“-Routen</strong> in Wien (z.&nbsp;B.{' '}
           <em>Praterstern → Karlsplatz</em> oder <em>Stephansplatz → Taborstraße</em>) und erhalte
           in Echtzeit die nächsten 3 Abfahrten inklusive Linien, Umstiegen, Fahrzeit und
-          Minuten-Countdown.
+          Abfahrtszeiten.
         </p>
-
-        {/* Feature-Pills */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-5">
-          <div className="rounded-xl bg-zinc-950/65 border border-zinc-800/80 p-3">
-            <div className="flex items-center gap-2 text-xs font-bold text-zinc-100">
-              <Train className="w-4 h-4 text-red-400" aria-hidden="true" />
-              <span>OGD Echtzeit-Routing</span>
-            </div>
-            <p className="text-[11px] text-zinc-400 mt-1">
-              Direkte Abfrage über `XML_TRIP_REQUEST2` mit 30s High-Speed-Cache.
-            </p>
-          </div>
-
-          <div className="rounded-xl bg-zinc-950/65 border border-zinc-800/80 p-3">
-            <div className="flex items-center gap-2 text-xs font-bold text-zinc-100">
-              <Clock className="w-4 h-4 text-amber-400" aria-hidden="true" />
-              <span>24h Gast-Sandbox</span>
-            </div>
-            <p className="text-[11px] text-zinc-400 mt-1">
-              Bis zu 5 eigene Routen ohne Registrierung testen – automatisches DB-Cleanup.
-            </p>
-          </div>
-
-          <div className="rounded-xl bg-zinc-950/65 border border-zinc-800/80 p-3">
-            <div className="flex items-center gap-2 text-xs font-bold text-zinc-100">
-              <ShieldCheck className="w-4 h-4 text-emerald-400" aria-hidden="true" />
-              <span>100 % DSGVO-konform</span>
-            </div>
-            <p className="text-[11px] text-zinc-400 mt-1">
-              Kein Tracking, keine externen Fonts, HTTP-Only Session-Cookies.
-            </p>
-          </div>
-        </div>
       </div>
 
       {/* Aktionsbereich */}

@@ -276,7 +276,7 @@ export const App: React.FC = () => {
                   <p className="text-xs sm:text-sm text-zinc-400 mt-1 max-w-md mx-auto">
                     Lege gleich unten deine erste Wiener ÖPNV-Verbindung an (z.&nbsp;B.{' '}
                     <span className="text-zinc-200 font-medium">Praterstern → Karlsplatz</span>),
-                    um Echtzeit-Abfahrten im Bento-Grid zu sehen.
+                    um Echtzeit-Abfahrten zu sehen.
                   </p>
                 </div>
               ) : (
@@ -317,7 +317,7 @@ export const App: React.FC = () => {
       <footer className="border-t border-zinc-900/90 py-4 px-4 sm:px-6 text-center text-xs text-zinc-500">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
           <span>
-            Wien Commute &amp; Morning Dashboard · DSGVO-konform ohne Tracking &amp; externe Fonts
+            Wien Commute &amp; Morning Dashboard
           </span>
           <span>
             Datenquellen: Stadt Wien – data.wien.gv.at (Wiener Linien OGD) &amp; Open-Meteo

@@ -59,9 +59,6 @@ export const DisruptionBanner: React.FC<DisruptionBannerProps> = ({ alerts, user
                 </span>
               )}
             </h2>
-            <p className="text-xs text-amber-200/75">
-              Echtzeit-Verkehrsinformationen (`trafficInfos`) der Wiener Linien
-            </p>
           </div>
         </div>
 
