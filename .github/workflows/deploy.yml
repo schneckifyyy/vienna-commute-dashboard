@@ -78,12 +78,37 @@ jobs:
           host: ${{ secrets.SSH_HOST }}
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
-          passphrase: ${{ secrets.SSH_PASSPHRASE}}
+          passphrase: ${{ secrets.SSH_PASSPHRASE }}
           port: ${{ secrets.SSH_PORT || 22 }}
           script: |
             set -e
-            cd "${{ secrets.DEPLOY_PATH || '/opt/wien-commute' }}"
+            DEPLOY_DIR="${{ secrets.DEPLOY_PATH || '/opt/wien-commute' }}"
+            mkdir -p "$DEPLOY_DIR"
+            cd "$DEPLOY_DIR"
+            touch .env
+
+            cat <<'EOF' > docker-compose.yml
+            services:
+              wien-commute:
+                image: ghcr.io/${{ github.repository }}:latest
+                container_name: wien-commute-dashboard
+                restart: unless-stopped
+                ports:
+                  - "${PORT:-3000}:3000"
+                env_file:
+                  - .env
+                environment:
+                  NODE_ENV: production
+                  PORT: 3000
+                  DB_PATH: /app/data/commute.db
+                volumes:
+                  - wien_commute_data:/app/data
+
+            volumes:
+              wien_commute_data:
+            EOF
+
             echo "${{ secrets.GHCR_READ_TOKEN || github.token }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin || true
             docker compose pull
-            docker compose up -d --remove-orphans
+            docker compose up -d --no-build --remove-orphans
             docker image prune -f
